@@ -1,0 +1,73 @@
+clc;
+clear;
+  disp('Enter the 16 Bits Data');
+%%
+  DB=zeros(1,16);
+for i=1:16
+valid = false;
+while ~valid
+DB(i) = input(sprintf('Enter DB(%d): ', i));  % prompt for each bit
+if (DB(i)~=0 && DB(i)~=1) ||  isempty (DB(i))
+disp('Enter a valid Binary');
+valid=false;
+else
+    valid=true;
+end
+end
+end
+%%%
+%% load('Hamm.mat', 'DB');  % loads only variable DB
+
+HD=zeros(1,21);%P1=zeros(1,10);
+%P1=0;P2=0;P4=0;P8=0;P16=0;
+X1=[DB(1),DB(2),DB(4),DB(5),DB(7),DB(9),DB(11),DB(12),DB(14),DB(16)];
+X2=[DB(1),DB(3),DB(4),DB(6),DB(7),DB(10),DB(11),DB(13),DB(14)];
+X3=[DB(2),DB(3),DB(4),DB(8),DB(9),DB(10),DB(11),DB(15),DB(16)];
+X4=[DB(5),DB(6),DB(7),DB(8),DB(9),DB(10),DB(11)];
+X5=[DB(12),DB(13),DB(14),DB(15),DB(16)];
+
+for i=1:length(X1)-1
+P1=xor(X1(i),X1(i+1));
+X1(i+1)=P1;
+end
+for i=1:length(X2)-1
+P2=xor(X2(i),X2(i+1));
+X2(i+1)=P2;
+end
+for i=1:length(X3)-1
+P4=xor(X3(i),X3(i+1));
+X3(i+1)=P4;
+end
+for i=1:length(X4)-1
+P8=xor(X4(i),X4(i+1));
+X4(i+1)=P8;
+end
+for i=1:length(X5)-1
+P16=xor(X5(i),X5(i+1));
+X5(i+1)=P16;
+end
+
+HD(1)=P1;
+HD(2)=P2;
+HD(3)=DB(1);
+HD(4)=P4;
+HD(5)=DB(2);
+HD(6)=DB(3);
+HD(7)=DB(4);
+HD(8)=P8;
+HD(9)=DB(5);
+HD(10)=DB(6);
+HD(11)=DB(7);
+HD(12)=DB(8);
+HD(13)=DB(9);
+HD(14)=DB(10);
+HD(15)=DB(11);
+HD(16)=P16;
+HD(17)=DB(12);
+HD(18)=DB(13);
+HD(19)=DB(14);
+HD(20)=DB(15);
+HD(21)=DB(16);
+disp("Hamming code");
+disp(HD);
+
